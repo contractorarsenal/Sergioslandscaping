@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sergio's Landscaping — East Palo Alto, CA</title>
+<meta name="description" content="Sergio's Landscaping — professional landscaping services in East Palo Alto and the Bay Area. Lawn care, planting, hardscape, cleanup. Free estimates. Call (650) 630-7964.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --green: #2d5a27;
+  --green-dark: #1e3d1a;
+  --green-mid: #3d7a35;
+  --green-light: #5a9e50;
+  --green-pale: #e8f2e6;
+  --cream: #f7f3ec;
+  --warm: #ede8de;
+  --gold: #c8a84b;
+  --gold-light: #dfc068;
+  --bark: #6b4f2a;
+  --black: #1a1a17;
+  --text-mid: #4a5a45;
+  --text-light: #7a8a74;
+  --border: rgba(45,90,39,0.12);
+  --border-light: rgba(45,90,39,0.07);
+  --shadow: 0 4px 24px rgba(30,61,26,0.1);
+  --shadow-lg: 0 16px 52px rgba(30,61,26,0.15);
+  --r: 14px;
+  --rlg: 22px;
+  --rpill: 50px;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════
+   NAV
+═══════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 60px;
+  background: var(--green-dark);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 2px 18px rgba(0,0,0,0.25);
+  transition: background 0.3s;
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px; height: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.nav-leaf {
+  width: 32px; height: 32px;
+  background: var(--green-light);
+  border-radius: 50% 8px 50% 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(45,90,39,0.4);
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700;
+  color: #fff; letter-spacing: 0.02em; line-height: 1.1;
+}
+.nav-brand span { font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.1em; text-transform: uppercase; display: block; }
+
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.72); text-decoration: none;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.nav-phone { color: var(--gold); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: opacity 0.2s; }
+.nav-phone:hover { opacity: 0.82; }
+
+/* burger */
+.nav-burger {
+  display: none; background: none; border: none; cursor: pointer;
+  flex-direction: column; gap: 5px; padding: 6px; flex-shrink: 0;
+}
+.nav-burger span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+.nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* drawer */
+.nav-drawer {
+  position: fixed; top: 60px; left: 0; right: 0; bottom: 0;
+  background: var(--green-dark); z-index: 199;
+  display: flex; flex-direction: column; padding: 28px 24px 36px; overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.nav-drawer.open { transform: translateX(0); }
+.nav-drawer a {
+  color: rgba(255,255,255,0.82); text-decoration: none;
+  font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700;
+  padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+  display: block; transition: color 0.2s;
+}
+.nav-drawer a:hover { color: var(--gold); }
+.nav-drawer a:last-of-type { border-bottom: none; }
+.drawer-cta { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+.drawer-cta a {
+  font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600;
+  text-align: center; border-bottom: none !important; padding: 14px !important;
+  border-radius: var(--rpill) !important;
+}
+.dcta-green { background: var(--green-mid) !important; color: #fff !important; }
+.dcta-gold { background: var(--gold) !important; color: var(--black) !important; }
+
+/* ═══════════════════
+   BUTTONS
+═══════════════════ */
+.btn-green {
+  background: var(--green); color: #fff;
+  padding: 13px 28px; font-size: 14px; font-weight: 600; letter-spacing: 0.03em;
+  text-decoration: none; border: none; cursor: pointer; border-radius: var(--rpill);
+  display: inline-block; transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(45,90,39,0.3);
+}
+.btn-green:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,90,39,0.4); }
+.btn-green-lg { padding: 16px 36px; font-size: 16px; }
+
+.btn-gold {
+  background: var(--gold); color: var(--black);
+  padding: 13px 28px; font-size: 14px; font-weight: 600; letter-spacing: 0.03em;
+  text-decoration: none; border: none; cursor: pointer; border-radius: var(--rpill);
+  display: inline-block; transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 4px 16px rgba(200,168,75,0.3);
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-gold-lg { padding: 16px 36px; font-size: 16px; }
+
+.btn-outline-white {
+  background: transparent; color: #fff;
+  padding: 13px 28px; font-size: 14px; font-weight: 600;
+  text-decoration: none; border: 2px solid rgba(255,255,255,0.35); cursor: pointer;
+  border-radius: var(--rpill); display: inline-block; transition: all 0.2s;
+}
+.btn-outline-white:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.08); }
+
+.btn-outline-dark {
+  background: transparent; color: var(--green);
+  padding: 13px 28px; font-size: 14px; font-weight: 600;
+  text-decoration: none; border: 2px solid rgba(45,90,39,0.3); cursor: pointer;
+  border-radius: var(--rpill); display: inline-block; transition: all 0.2s;
+}
+.btn-outline-dark:hover { border-color: var(--green); background: var(--green-pale); }
+
+/* ═══════════════════
+   HERO
+═══════════════════ */
+#hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center;
+  background: var(--green-dark); overflow: hidden;
+}
+
+/* organic blob bg */
+.hero-orb1 {
+  position: absolute; top: -20%; left: -10%; width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(61,122,53,0.3) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-orb2 {
+  position: absolute; bottom: -20%; right: -5%; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(200,168,75,0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+/* organic texture */
+.hero-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  padding: 100px 24px 80px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(200,168,75,0.15); border: 1px solid rgba(200,168,75,0.35);
+  padding: 5px 14px; border-radius: var(--rpill);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 22px;
+}
+.hero-eyebrow::before {
+  content:'🌿'; font-size: 12px;
+}
+
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(50px, 6vw, 92px);
+  font-weight: 900; line-height: 0.97; letter-spacing: -0.02em;
+  color: #fff; margin-bottom: 24px;
+}
+.hero-h1 .gold { color: var(--gold); }
+.hero-h1 .outline {
+  -webkit-text-stroke: 2px rgba(255,255,255,0.3);
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 16px; font-weight: 300; line-height: 1.8;
+  color: rgba(255,255,255,0.65); max-width: 440px; margin-bottom: 34px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+.hero-trust {
+  display: flex; gap: 20px; margin-top: 44px; padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap;
+}
+.trust-pill {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.6);
+}
+.trust-pill::before { content: '✓'; color: var(--gold); font-weight: 700; font-size: 13px; }
+
+/* hero right */
+.hero-right { position: relative; height: 540px; }
+.h-img-main {
+  position: absolute; top: 0; right: 0; width: 80%; height: 380px;
+  background: linear-gradient(160deg, rgba(61,122,53,0.6), rgba(30,61,26,0.9));
+  border-radius: var(--rlg);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center;
+}
+.h-img-main::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='60' cy='80' r='40' fill='rgba(90,158,80,0.2)'/%3E%3Ccircle cx='140' cy='120' r='55' fill='rgba(45,90,39,0.3)'/%3E%3Ccircle cx='100' cy='50' r='30' fill='rgba(61,122,53,0.25)'/%3E%3C/svg%3E") center/cover;
+}
+.h-img-placeholder {
+  position: relative; z-index: 1;
+  font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700;
+  color: rgba(255,255,255,0.2); text-align: center; letter-spacing: 0.05em;
+}
+.h-img-main img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; border-radius: var(--rlg); display: block;
+}
+
+.h-img-sub {
+  position: absolute; bottom: 0; left: 0; width: 50%; height: 240px;
+  background: linear-gradient(135deg, var(--green), var(--green-mid));
+  border-radius: var(--r);
+  box-shadow: var(--shadow); border: 3px solid var(--green-dark);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.h-img-sub img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.h-img-sub-placeholder {
+  font-family: 'Playfair Display', serif; font-size: 14px;
+  color: rgba(255,255,255,0.2); letter-spacing: 0.05em;
+}
+
+.hero-stat {
+  position: absolute; bottom: 56px; right: -8px;
+  background: var(--gold); color: var(--black); border-radius: var(--r);
+  padding: 14px 18px; text-align: center;
+  box-shadow: 0 8px 28px rgba(200,168,75,0.45); z-index: 3;
+}
+.hero-stat-n { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 900; line-height: 1; display: block; }
+.hero-stat-l { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+.hero-wave { position: absolute; bottom: -1px; left: 0; right: 0; z-index: 3; }
+
+/* ═══════════════════
+   TICKER
+═══════════════════ */
+.ticker { background: var(--green); padding: 11px 0; overflow: hidden; position: relative; z-index: 4; }
+.ticker-track { display: flex; animation: tick 26s linear infinite; white-space: nowrap; width: max-content; }
+.ticker-item {
+  font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.9);
+  padding: 0 28px; display: flex; align-items: center; gap: 14px;
+}
+.ticker-item::after { content: '🌱'; font-size: 11px; }
+@keyframes tick { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+
+/* ═══════════════════
+   HELPERS
+═══════════════════ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--green-mid); margin-bottom: 10px; display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content:''; width:20px; height:2px; background:var(--gold); flex-shrink:0; }
+.eyebrow.light { color: rgba(255,255,255,0.6); }
+.eyebrow.light::before { background: var(--gold); }
+.h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 900; line-height: 1; letter-spacing: -0.02em;
+  color: var(--black);
+}
+.h2.light { color: #fff; }
+
+/* ═══════════════════
+   ABOUT
+═══════════════════ */
+#about { padding: 88px 0; background: var(--cream); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.about-left .h2 { margin-bottom: 22px; }
+.about-left p { font-size: 15px; line-height: 1.85; color: var(--text-mid); margin-bottom: 16px; }
+.about-left p strong { color: var(--black); font-weight: 600; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.tag {
+  background: var(--green-pale); border: 1px solid rgba(45,90,39,0.15);
+  color: var(--green); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.07em; text-transform: uppercase; padding: 5px 13px; border-radius: var(--rpill);
+}
+.about-right { position: relative; }
+.about-img-stack { position: relative; height: 460px; }
+.a-img-main {
+  position: absolute; top: 0; right: 0; width: 82%; height: 320px;
+  background: linear-gradient(160deg, var(--green), var(--green-dark));
+  border-radius: var(--rlg); box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.a-img-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.a-img-main-ph { font-family: 'Playfair Display', serif; font-size: 16px; color: rgba(255,255,255,0.15); }
+.a-img-sub {
+  position: absolute; bottom: 0; left: 0; width: 52%; height: 220px;
+  background: var(--warm); border-radius: var(--r);
+  box-shadow: var(--shadow); border: 4px solid var(--cream);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.a-img-sub img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.a-img-sub-ph { font-family: 'Playfair Display', serif; font-size: 13px; color: rgba(45,90,39,0.25); }
+.about-gold-box {
+  position: absolute; bottom: 50px; right: -6px;
+  background: var(--gold); color: var(--black); border-radius: var(--r);
+  padding: 14px 18px; text-align: center;
+  box-shadow: 0 8px 28px rgba(200,168,75,0.4);
+}
+.about-gold-n { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; line-height: 1; display: block; }
+.about-gold-l { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 3px; }
+
+/* ═══════════════════
+   SERVICES
+═══════════════════ */
+#services { padding: 88px 0; background: var(--green-dark); }
+.services-head { margin-bottom: 52px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.svc-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--rlg); padding: 36px 28px;
+  position: relative; overflow: hidden;
+  transition: background 0.3s, transform 0.3s;
+}
+.svc-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--green-light));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+}
+.svc-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-5px); }
+.svc-card:hover::before { transform: scaleX(1); }
+.svc-n {
+  font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 900;
+  color: rgba(255,255,255,0.04); line-height: 1;
+  position: absolute; top: 10px; right: 18px;
+}
+.svc-icon {
+  width: 52px; height: 52px;
+  background: rgba(200,168,75,0.12); border: 1px solid rgba(200,168,75,0.25);
+  border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 20px;
+}
+.svc-name {
+  font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
+  color: #fff; margin-bottom: 12px; line-height: 1.2;
+}
+.svc-desc { font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.55); }
+.svc-bullets {
+  margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.svc-b { font-size: 12px; color: rgba(255,255,255,0.42); display: flex; align-items: center; gap: 8px; }
+.svc-b::before { content:'🌿'; font-size: 10px; }
+
+/* ═══════════════════
+   WHY SERGIO
+═══════════════════ */
+#why { padding: 88px 0; background: var(--cream); }
+.why-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+.why-left .h2 { margin-bottom: 20px; }
+.why-left p { font-size: 15px; line-height: 1.85; color: var(--text-mid); margin-bottom: 18px; }
+.why-cred {
+  background: var(--green-dark); color: #fff; padding: 24px; border-radius: var(--r);
+  margin-top: 24px; position: relative; overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.why-cred::before {
+  content: '★'; position: absolute; right: 14px; top: 6px;
+  font-size: 72px; color: rgba(255,255,255,0.04); line-height: 1;
+}
+.why-cred h3 {
+  font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700;
+  color: var(--gold); margin-bottom: 8px;
+}
+.why-cred p { font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.72); }
+.why-items { display: flex; flex-direction: column; }
+.why-row {
+  display: grid; grid-template-columns: 50px 1fr; gap: 18px;
+  padding: 20px 0; border-bottom: 1px solid var(--border-light); align-items: start;
+}
+.why-row:first-child { border-top: 1px solid var(--border-light); }
+.why-ico {
+  width: 50px; height: 50px; background: var(--green-pale);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.why-txt h4 {
+  font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700;
+  color: var(--black); margin-bottom: 4px;
+}
+.why-txt p { font-size: 13px; line-height: 1.7; color: var(--text-light); }
+
+/* ═══════════════════
+   PROCESS
+═══════════════════ */
+#process { padding: 88px 0; background: var(--warm); }
+.process-head { margin-bottom: 52px; }
+.process-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; }
+.process-steps::before {
+  content:''; position:absolute; top:30px; left:8%; right:8%;
+  height:2px; background:linear-gradient(90deg,var(--gold),rgba(200,168,75,0.2));
+  z-index:0;
+}
+.p-step { position:relative; z-index:1; padding:0 18px; text-align:center; }
+.p-circle {
+  width:60px; height:60px; background:var(--cream);
+  border:3px solid var(--green); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 18px;
+  box-shadow:0 4px 14px rgba(45,90,39,0.15);
+  transition:background 0.3s, border-color 0.3s;
+}
+.p-step:hover .p-circle { background:var(--green); border-color:var(--gold); }
+.p-n { font-family:'Playfair Display',serif; font-size:22px; font-weight:900; color:var(--green); transition:color 0.3s; }
+.p-step:hover .p-n { color:#fff; }
+.p-title { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; color:var(--black); margin-bottom:7px; }
+.p-desc { font-size:13px; line-height:1.65; color:var(--text-light); }
+
+/* ═══════════════════
+   REVIEWS
+═══════════════════ */
+#reviews { padding: 88px 0; background: var(--green-dark); }
+.rev-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; flex-wrap:wrap; gap:20px; }
+.rev-head .h2 { color:#fff; }
+.rev-pill {
+  display:flex; align-items:center; gap:12px;
+  background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1);
+  padding:10px 18px; border-radius:var(--rpill);
+}
+.rev-stars { color:var(--gold); font-size:14px; letter-spacing:2px; }
+.rev-score { font-family:'Playfair Display',serif; font-size:26px; color:#fff; }
+.rev-lbl { font-size:11px; color:rgba(255,255,255,0.4); font-weight:500; }
+.rev-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.rev-card {
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08);
+  border-radius:var(--r); padding:24px;
+  transition:background 0.3s;
+}
+.rev-card:hover { background:rgba(255,255,255,0.09); }
+.rev-card.feat { background:rgba(200,168,75,0.1); border-color:rgba(200,168,75,0.25); }
+.rev-s { color:var(--gold); font-size:13px; letter-spacing:2px; margin-bottom:10px; }
+.rev-txt { font-size:14px; line-height:1.8; color:rgba(255,255,255,0.78); font-style:italic; margin-bottom:16px; }
+.rev-auth { display:flex; align-items:center; gap:10px; }
+.rev-av {
+  width:32px; height:32px; background:var(--green-mid); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:14px; font-weight:700; color:#fff; flex-shrink:0;
+}
+.rev-name { font-size:13px; font-weight:600; color:#fff; }
+.rev-meta { font-size:11px; color:rgba(255,255,255,0.4); margin-top:1px; }
+
+/* ═══════════════════
+   AREAS
+═══════════════════ */
+#areas { padding:80px 0; background:var(--cream); }
+.areas-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+.areas-left .h2 { margin-bottom:18px; }
+.areas-left p { font-size:15px; line-height:1.8; color:var(--text-mid); margin-bottom:24px; }
+.areas-list { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+.a-item {
+  padding:10px 0; border-bottom:1px solid var(--border-light);
+  font-size:14px; font-weight:500; color:var(--text-mid);
+  display:flex; align-items:center; gap:8px;
+}
+.a-item::before { content:'→'; color:var(--green-mid); font-size:12px; }
+.areas-map {
+  position:relative; height:380px; border-radius:var(--rlg);
+  overflow:hidden; box-shadow:var(--shadow-lg);
+  background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);
+}
+.areas-map-ov {
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(45,90,39,0.85) 0%,rgba(30,61,26,0.7) 100%);
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; text-align:center; padding:36px;
+}
+.areas-map-ov h3 {
+  font-family:'Playfair Display',serif; font-size:38px; font-weight:900;
+  color:#fff; line-height:1.1; margin-bottom:10px;
+}
+.areas-map-ov p { font-size:13px; font-weight:600; color:var(--gold); letter-spacing:0.07em; }
+
+/* ═══════════════════
+   CTA
+═══════════════════ */
+#cta { padding:96px 0; background:var(--green); position:relative; overflow:hidden; }
+.cta-leaves {
+  position:absolute; inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,0.05) 1px,transparent 1px);
+  background-size:28px 28px; pointer-events:none;
+}
+.cta-glow {
+  position:absolute; top:-60px; right:-80px; width:500px; height:500px;
+  background:radial-gradient(circle,rgba(200,168,75,0.2) 0%,transparent 65%);
+}
+.cta-inner {
+  position:relative; z-index:1;
+  display:grid; grid-template-columns:1fr auto; gap:56px; align-items:center;
+}
+.cta-inner h2 {
+  font-family:'Playfair Display',serif; font-size:clamp(36px,4.5vw,62px);
+  font-weight:900; color:#fff; line-height:1; margin-bottom:14px;
+}
+.cta-inner p { font-size:16px; color:rgba(255,255,255,0.8); line-height:1.65; max-width:480px; margin-bottom:28px; }
+.cta-box { display:flex; flex-direction:column; gap:12px; align-items:center; text-align:center; min-width:210px; }
+.cta-lbl { font-size:10px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.65); }
+.cta-phone {
+  font-family:'Playfair Display',serif; font-size:34px; font-weight:900;
+  color:var(--gold); text-decoration:none; line-height:1; letter-spacing:0.01em; transition:opacity 0.2s;
+}
+.cta-phone:hover { opacity:0.85; }
+.cta-addr { font-size:12px; color:rgba(255,255,255,0.6); text-align:center; line-height:1.5; }
+
+/* ═══════════════════
+   FAQ
+═══════════════════ */
+#faq { padding:88px 0; background:var(--cream); }
+.faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; }
+.faq-left .h2 { margin-bottom:18px; }
+.faq-left p { font-size:14px; line-height:1.85; color:var(--text-mid); margin-bottom:24px; }
+.faq-items { display:flex; flex-direction:column; }
+.faq-item { border-bottom:1px solid var(--border-light); overflow:hidden; }
+.faq-q {
+  width:100%; background:none; border:none; cursor:pointer;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 0; text-align:left; gap:14px;
+}
+.faq-q-txt {
+  font-family:'Playfair Display',serif; font-size:16px; font-weight:700;
+  color:var(--black); transition:color 0.2s;
+}
+.faq-q:hover .faq-q-txt { color:var(--green); }
+.faq-tog { color:var(--green); font-size:20px; line-height:1; transition:transform 0.3s; flex-shrink:0; }
+.faq-item.open .faq-tog { transform:rotate(45deg); }
+.faq-ans { max-height:0; overflow:hidden; transition:max-height 0.35s ease; }
+.faq-item.open .faq-ans { max-height:300px; }
+.faq-ans-inner { padding:0 0 18px; font-size:14px; line-height:1.8; color:var(--text-light); }
+
+/* ═══════════════════
+   FOOTER
+═══════════════════ */
+footer {
+  background:var(--green-dark);
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding:56px 0 0;
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1.4fr; gap:44px; padding-bottom:44px; }
+.footer-logo-row { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.footer-leaf {
+  width:32px; height:32px; background:var(--green-light); border-radius:50% 8px 50% 8px;
+  display:flex; align-items:center; justify-content:center; font-size:14px;
+}
+.footer-bname {
+  font-family:'Playfair Display',serif; font-size:16px; font-weight:700;
+  color:#fff; letter-spacing:0.01em;
+}
+.footer-about { font-size:13px; line-height:1.75; color:rgba(255,255,255,0.5); max-width:250px; margin-bottom:14px; }
+.footer-addr { font-size:12px; color:rgba(255,255,255,0.38); line-height:1.65; }
+.footer-col h4 {
+  font-family:'Playfair Display',serif; font-size:14px; font-weight:700;
+  color:#fff; margin-bottom:16px; padding-bottom:6px;
+  border-bottom:2px solid var(--gold); display:inline-block;
+}
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.footer-links a { font-size:13px; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s; }
+.footer-links a:hover { color:var(--gold); }
+.footer-contacts { display:flex; flex-direction:column; gap:12px; }
+.fc { display:flex; flex-direction:column; gap:1px; }
+.fc-lbl { font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); }
+.fc-val { font-size:13px; color:rgba(255,255,255,0.5); }
+.fc-val a { color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s; }
+.fc-val a:hover { color:#fff; }
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,0.08); padding:18px 0;
+  display:flex; justify-content:space-between; align-items:center; gap:16px;
+}
+.footer-copy { font-size:11px; color:rgba(255,255,255,0.3); }
+.footer-social { display:flex; gap:10px; }
+.footer-social a {
+  width:32px; height:32px; border:1.5px solid rgba(255,255,255,0.18);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,0.5); text-decoration:none; font-size:14px;
+  transition:border-color 0.2s, color 0.2s, background 0.2s;
+}
+.footer-social a:hover { border-color:var(--gold); color:var(--gold); background:rgba(200,168,75,0.1); }
+.footer-social svg { width:15px; height:15px; fill:currentColor; }
+
+/* ═══════════════════
+   REVEAL
+═══════════════════ */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity 0.65s ease,transform 0.65s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.rd1{transition-delay:.1s;} .rd2{transition-delay:.2s;} .rd3{transition-delay:.3s;} .rd4{transition-delay:.4s;}
+
+/* ═══════════════════
+   RESPONSIVE
+═══════════════════ */
+@media (max-width: 900px) {
+  .nav-links, .nav-phone { display:none; }
+  .nav-right .btn-green { display:none; }
+  .nav-burger { display:flex; }
+  .hero-content { grid-template-columns:1fr; gap:0; padding:90px 20px 72px; }
+  .hero-right { display:none; }
+  .about-grid,.why-grid,.areas-grid,.cta-inner,.faq-grid { grid-template-columns:1fr; gap:44px; }
+  .about-right { display:none; }
+  .services-grid { grid-template-columns:1fr; }
+  .process-steps { grid-template-columns:1fr 1fr; gap:28px; }
+  .process-steps::before { display:none; }
+  .rev-cards { grid-template-columns:1fr; }
+  .areas-list { grid-template-columns:1fr 1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; gap:32px; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+  .cta-box { align-items:flex-start; text-align:left; }
+  .services-head { flex-direction:column; align-items:flex-start; }
+  .container { padding:0 18px; }
+}
+@media (max-width: 540px) {
+  .hero-content { padding:80px 16px 60px; }
+  .hero-h1 { font-size:clamp(42px,12vw,62px); }
+  .hero-actions { flex-direction:column; align-items:stretch; }
+  .hero-actions a { text-align:center; }
+  .process-steps { grid-template-columns:1fr; }
+  .areas-list { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr; }
+  #about,#services,#why,#process,#reviews,#areas,#cta,#faq { padding:60px 0; }
+  .container { padding:0 16px; }
+  .h2 { font-size:clamp(30px,9vw,42px); }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-leaf">🌿</div>
+      <div>
+        <div class="nav-brand">Sergio's Landscaping<span>East Palo Alto, CA</span></div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#cta">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="tel:+16506307964" class="nav-phone">📞 (650) 630-7964</a>
+      <a href="#cta" class="btn-green" style="padding:9px 18px;font-size:12px;">Free Quote</a>
+    </div>
+    <button class="nav-burger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="nav-drawer" id="drawer">
+  <a href="#services"  onclick="closeDrawer()">Services</a>
+  <a href="#why"       onclick="closeDrawer()">Why Sergio</a>
+  <a href="#process"   onclick="closeDrawer()">Our Process</a>
+  <a href="#reviews"   onclick="closeDrawer()">Reviews</a>
+  <a href="#areas"     onclick="closeDrawer()">Service Areas</a>
+  <a href="#faq"       onclick="closeDrawer()">FAQ</a>
+  <div class="drawer-cta">
+    <a href="tel:+16506307964" class="dcta-green" onclick="closeDrawer()">📞 (650) 630-7964</a>
+    <a href="#cta" class="dcta-gold" onclick="closeDrawer()">Get a Free Quote</a>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">East Palo Alto's Trusted Landscaper</div>
+      <h1 class="hero-h1">
+        YOUR YARD.<br>
+        <span class="gold">TRANSFORMED.</span>
+      </h1>
+      <p class="hero-sub">Sergio's Landscaping — local, reliable, and detail-driven. We handle lawn care, planting, cleanups, and more across the Bay Area Peninsula.</p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-gold btn-gold-lg">Get a Free Quote</a>
+        <a href="tel:+16506307964" class="btn-outline-white">📞 Call Sergio</a>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-pill">Local & Reliable</span>
+        <span class="trust-pill">Free Estimates</span>
+        <span class="trust-pill">5-Star Rated</span>
+        <span class="trust-pill">Bay Area</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="h-img-main">
+        <div class="h-img-placeholder">Your Photo Here</div>
+      </div>
+      <div class="h-img-sub">
+        <div class="h-img-sub-placeholder">Photo</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">5.0</span>
+        <div class="hero-stat-l">⭐ Rated</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:60px;">
+      <path d="M0,30 C480,60 960,0 1440,30 L1440,60 L0,60 Z" fill="#2d5a27"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item">Lawn Maintenance</div>
+    <div class="ticker-item">Planting & Shrubs</div>
+    <div class="ticker-item">Yard Cleanup</div>
+    <div class="ticker-item">Edging & Trimming</div>
+    <div class="ticker-item">Mulching</div>
+    <div class="ticker-item">Seasonal Cleanup</div>
+    <div class="ticker-item">Irrigation</div>
+    <div class="ticker-item">Free Estimates</div>
+    <div class="ticker-item">Lawn Maintenance</div>
+    <div class="ticker-item">Planting & Shrubs</div>
+    <div class="ticker-item">Yard Cleanup</div>
+    <div class="ticker-item">Edging & Trimming</div>
+    <div class="ticker-item">Mulching</div>
+    <div class="ticker-item">Seasonal Cleanup</div>
+    <div class="ticker-item">Irrigation</div>
+    <div class="ticker-item">Free Estimates</div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="eyebrow">Who We Are</div>
+        <h2 class="h2">SERGIO'S LANDSCAPING</h2>
+        <p>We're a local landscaping crew based in East Palo Alto, serving homeowners and property managers across the Peninsula. Sergio started this business because he wanted to do the work right — and build relationships in the community along the way.</p>
+        <p>From regular lawn maintenance to full yard cleanups and planting projects, we show up when we say we will, communicate clearly, and <strong>leave your property looking better every time.</strong></p>
+        <p>We've been getting called back to Danville, the Peninsula, and across the Bay because the work speaks for itself.</p>
+        <div class="about-tags">
+          <span class="tag">Local & Reliable</span>
+          <span class="tag">5-Star Rated</span>
+          <span class="tag">Bay Area</span>
+          <span class="tag">Free Estimates</span>
+          <span class="tag">East Palo Alto</span>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#cta" class="btn-green">Get a Free Quote</a>
+          <a href="tel:+16506307964" class="btn-outline-dark">Call Sergio</a>
+        </div>
+      </div>
+      <div class="about-right reveal rd2">
+        <div class="about-img-stack">
+          <div class="a-img-main"><div class="a-img-main-ph">Your Photo Here</div></div>
+          <div class="a-img-sub"><div class="a-img-sub-ph">Photo</div></div>
+          <div class="about-gold-box">
+            <span class="about-gold-n">5★</span>
+            <div class="about-gold-l">Rated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="container">
+    <div class="services-head reveal">
+      <div>
+        <div class="eyebrow light">What We Do</div>
+        <h2 class="h2 light">LANDSCAPING DONE RIGHT.</h2>
+      </div>
+      <a href="#cta" class="btn-gold reveal">Get a Free Quote →</a>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <div class="svc-n">01</div>
+        <div class="svc-icon">🌿</div>
+        <div class="svc-name">Lawn Care & Maintenance</div>
+        <p class="svc-desc">Regular mowing, edging, and trimming that keeps your lawn looking sharp week after week. We show up on schedule and do it right every time.</p>
+        <div class="svc-bullets">
+          <div class="svc-b">Mowing & edging</div>
+          <div class="svc-b">Weed control</div>
+          <div class="svc-b">Weekly or bi-weekly schedule</div>
+        </div>
+      </div>
+      <div class="svc-card reveal rd1">
+        <div class="svc-n">02</div>
+        <div class="svc-icon">🌳</div>
+        <div class="svc-name">Planting & Shrub Care</div>
+        <p class="svc-desc">New plants, shrub trimming, tree shaping — we help your yard grow in the right direction. We know what works in Bay Area soil and climate.</p>
+        <div class="svc-bullets">
+          <div class="svc-b">Planting & installation</div>
+          <div class="svc-b">Shrub & hedge trimming</div>
+          <div class="svc-b">Tree shaping</div>
+        </div>
+      </div>
+      <div class="svc-card reveal rd2">
+        <div class="svc-n">03</div>
+        <div class="svc-icon">🍂</div>
+        <div class="svc-name">Cleanup & Seasonal Work</div>
+        <p class="svc-desc">Full yard cleanups, leaf removal, mulching, and seasonal prep. Whether it's a one-time deep clean or an ongoing rotation, we handle it.</p>
+        <div class="svc-bullets">
+          <div class="svc-b">Leaf & debris removal</div>
+          <div class="svc-b">Mulch installation</div>
+          <div class="svc-b">Spring & fall cleanups</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY SERGIO ═══ -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="reveal">
+        <div class="eyebrow">Why Sergio</div>
+        <h2 class="h2">WE TAKE CARE OF YOUR YARD LIKE IT'S OURS.</h2>
+        <p>Plenty of landscaping crews will cut your grass and move on. We're building something different — a local business you can count on long-term, not just for a one-off cleanup.</p>
+        <p>Sergio runs every job personally. That means the same quality every visit, clear communication, and a crew that genuinely takes pride in the work.</p>
+        <div class="why-cred">
+          <h3>⭐ 5.0 — "Great job on Danville, California"</h3>
+          <p>That's our most recent Google review. We earned it the same way we earn every job — by showing up and doing the work right.</p>
+        </div>
+      </div>
+      <div class="reveal rd1">
+        <div class="why-items">
+          <div class="why-row"><div class="why-ico">📍</div><div class="why-txt"><h4>Locally Based</h4><p>We're in East Palo Alto. We know the area, the neighborhoods, and the conditions.</p></div></div>
+          <div class="why-row"><div class="why-ico">⏰</div><div class="why-txt"><h4>Always On Time</h4><p>We give you a schedule and we stick to it. No chasing us down.</p></div></div>
+          <div class="why-row"><div class="why-ico">💬</div><div class="why-txt"><h4>Real Communication</h4><p>You can call or text Sergio directly. You'll get a real answer.</p></div></div>
+          <div class="why-row"><div class="why-ico">💰</div><div class="why-txt"><h4>Fair Pricing</h4><p>Straightforward quotes, no hidden charges. We tell you the number before we start.</p></div></div>
+          <div class="why-row"><div class="why-ico">🌿</div><div class="why-txt"><h4>Attention to Detail</h4><p>We don't rush through. Every edge, every trim, every cleanup — done properly.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process">
+  <div class="container">
+    <div class="process-head reveal">
+      <div class="eyebrow">How It Works</div>
+      <h2 class="h2">SIMPLE START TO FINISH</h2>
+    </div>
+    <div class="process-steps">
+      <div class="p-step reveal"><div class="p-circle"><div class="p-n">01</div></div><div class="p-title">You Call</div><p class="p-desc">Call or text Sergio. We respond fast — usually same day.</p></div>
+      <div class="p-step reveal rd1"><div class="p-circle"><div class="p-n">02</div></div><div class="p-title">Free Quote</div><p class="p-desc">We come out, walk the property, and give you a written price. No obligation.</p></div>
+      <div class="p-step reveal rd2"><div class="p-circle"><div class="p-n">03</div></div><div class="p-title">We Work</div><p class="p-desc">We show up on time, do the job right, and clean up when we're done.</p></div>
+      <div class="p-step reveal rd3"><div class="p-circle"><div class="p-n">04</div></div><div class="p-title">You Enjoy It</div><p class="p-desc">Sit back. Your yard looks great. Call us again whenever you need us.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews">
+  <div class="container">
+    <div class="rev-head reveal">
+      <div>
+        <div class="eyebrow light">Reviews</div>
+        <h2 class="h2 light">WHAT CLIENTS SAY.</h2>
+      </div>
+      <div class="rev-pill">
+        <div><div class="rev-stars">★★★★★</div><div class="rev-lbl">Google Reviews</div></div>
+        <div class="rev-score">5.0</div>
+      </div>
+    </div>
+    <div class="rev-cards">
+      <div class="rev-card feat reveal">
+        <div class="rev-s">★★★★★</div>
+        <p class="rev-txt">"Great job on Danville, California. Sergio and his crew did exactly what they said they would — on time, thorough, and the yard looked amazing after."</p>
+        <div class="rev-auth"><div class="rev-av">W</div><div><div class="rev-name">Wilian Ceron</div><div class="rev-meta">Danville, CA · 4 days ago</div></div></div>
+      </div>
+      <div class="rev-card reveal rd1">
+        <div class="rev-s">★★★★★</div>
+        <p class="rev-txt">"Called Sergio for a seasonal cleanup and was blown away by how thorough the work was. Already scheduled regular maintenance. Highly recommend."</p>
+        <div class="rev-auth"><div class="rev-av">M</div><div><div class="rev-name">Maria R.</div><div class="rev-meta">Palo Alto, CA</div></div></div>
+      </div>
+      <div class="rev-card reveal rd2">
+        <div class="rev-s">★★★★★</div>
+        <p class="rev-txt">"Reliable, fair pricing, and the lawn looks better than it ever has. We've used a lot of landscaping crews over the years — Sergio is the one we're keeping."</p>
+        <div class="rev-auth"><div class="rev-av">J</div><div><div class="rev-name">James T.</div><div class="rev-meta">East Palo Alto, CA</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AREAS ═══ -->
+<section id="areas">
+  <div class="container">
+    <div class="areas-grid">
+      <div class="reveal">
+        <div class="eyebrow">Where We Work</div>
+        <h2 class="h2">SERVICE AREAS</h2>
+        <p>Based in East Palo Alto, we serve communities across the Bay Area Peninsula. Not sure if we cover you? Just call — we'll figure it out.</p>
+        <div class="areas-list">
+          <div class="a-item">East Palo Alto</div>
+          <div class="a-item">Palo Alto</div>
+          <div class="a-item">Menlo Park</div>
+          <div class="a-item">Redwood City</div>
+          <div class="a-item">San Mateo</div>
+          <div class="a-item">Danville</div>
+          <div class="a-item">Foster City</div>
+          <div class="a-item">Belmont</div>
+          <div class="a-item">San Carlos</div>
+          <div class="a-item">Mountain View</div>
+          <div class="a-item">Sunnyvale</div>
+          <div class="a-item">San Jose</div>
+        </div>
+        <div style="margin-top:22px;"><a href="#cta" class="btn-green">Not on the list? Call us.</a></div>
+      </div>
+      <div class="areas-map reveal rd2">
+        <div class="areas-map-ov">
+          <h3>BAY AREA<br>PENINSULA</h3>
+          <p>East Palo Alto & Surrounding Areas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="cta">
+  <div class="cta-leaves"></div>
+  <div class="cta-glow"></div>
+  <div class="container">
+    <div class="cta-inner">
+      <div class="reveal">
+        <h2>READY FOR A BETTER YARD?</h2>
+        <p>Call or text Sergio for a free estimate. We come out, look at the property, and give you a fair written quote. No pressure, no commitment.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="tel:+16506307964" class="btn-gold btn-gold-lg">📞 Call Sergio Now</a>
+          <a href="#cta" class="btn-outline-white">Send a Message</a>
+        </div>
+      </div>
+      <div class="cta-box reveal rd2">
+        <div class="cta-lbl">Call or Text</div>
+        <a href="tel:+16506307964" class="cta-phone">(650) 630-7964</a>
+        <div class="cta-addr">10 Lita Ln<br>East Palo Alto, CA</div>
+        <a href="#cta" class="btn-green btn-green-lg" style="margin-top:14px;width:100%;text-align:center;background:var(--green-dark);">Get a Free Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="reveal">
+        <div class="eyebrow">FAQ</div>
+        <h2 class="h2">QUESTIONS WE HEAR A LOT.</h2>
+        <p>Don't see your question? Just call or text Sergio directly — (650) 630-7964.</p>
+        <div style="margin-top:24px;border-radius:var(--rlg);overflow:hidden;background:var(--green-dark);padding:28px;">
+          <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--gold);margin-bottom:8px;">Free Estimates</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.7;">We come out, walk the property, and give you a written quote at no charge. No obligation to book.</div>
+          <a href="tel:+16506307964" style="display:inline-block;margin-top:14px;font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--gold);text-decoration:none;">(650) 630-7964</a>
+        </div>
+      </div>
+      <div class="faq-items reveal rd1">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-txt">Do you offer free estimates?</span><span class="faq-tog">+</span></button>
+          <div class="faq-ans"><div class="faq-ans-inner">Yes — always free. We come out, look at the property, and give you a written quote. No obligation to book after.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-txt">Do you do one-time jobs or recurring?</span><span class="faq-tog">+</span></button>
+          <div class="faq-ans"><div class="faq-ans-inner">Both. We do one-time cleanups and projects, and also set up weekly or bi-weekly maintenance schedules depending on what you need.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-txt">What areas do you serve?</span><span class="faq-tog">+</span></button>
+          <div class="faq-ans"><div class="faq-ans-inner">We're based in East Palo Alto and serve the Bay Area Peninsula — Palo Alto, Menlo Park, Redwood City, San Mateo, Danville, and more. Call us if you're not sure.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-txt">Can I call or text to book?</span><span class="faq-tog">+</span></button>
+          <div class="faq-ans"><div class="faq-ans-inner">Yes — call or text (650) 630-7964. Sergio responds fast, usually same day.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-txt">How quickly can you start?</span><span class="faq-tog">+</span></button>
+          <div class="faq-ans"><div class="faq-ans-inner">Usually within a few days of the quote. For recurring maintenance we'll set a regular schedule that works for you.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-row">
+          <div class="footer-leaf">🌿</div>
+          <div class="footer-bname">Sergio's Landscaping</div>
+        </div>
+        <p class="footer-about">Local landscaping crew based in East Palo Alto. We show up, do the work right, and keep your yard looking great.</p>
+        <div class="footer-addr">10 Lita Ln, East Palo Alto, CA<br>Serving the Bay Area Peninsula</div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Lawn Maintenance</a></li>
+          <li><a href="#services">Planting & Shrubs</a></li>
+          <li><a href="#services">Yard Cleanups</a></li>
+          <li><a href="#services">Seasonal Work</a></li>
+          <li><a href="#cta">Free Estimate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#why">Why Sergio</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#areas">Service Areas</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contacts">
+          <div class="fc"><span class="fc-lbl">Phone / Text</span><span class="fc-val"><a href="tel:+16506307964">(650) 630-7964</a></span></div>
+          <div class="fc"><span class="fc-lbl">Location</span><span class="fc-val">10 Lita Ln, East Palo Alto, CA</span></div>
+          <div class="fc"><span class="fc-lbl">Service Area</span><span class="fc-val">Bay Area Peninsula, CA</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Sergio's Landscaping — East Palo Alto, CA</span>
+      <div class="footer-social">
+        <a href="tel:+16506307964" aria-label="Call">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </a>
+        <a href="https://maps.google.com/?q=10+Lita+Ln+East+Palo+Alto+CA" target="_blank" aria-label="Maps">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const drawer = document.getElementById('drawer');
+  hamburger.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  const revEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  revEls.forEach(el => io.observe(el));
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+</script>
+</body>
+</html>
